@@ -1,0 +1,314 @@
+// Sovereign Fiscal — Institutional Design System (Ionic-native, no external libs)
+
+// Color palette
+$primary: #000666;
+$primary-container: #1a237e;
+$on-primary: #ffffff;
+$background: #f9f9f9;
+$surface: #f9f9f9;
+$surface-container-lowest: #ffffff;
+$surface-container-low: #f3f3f3;
+$surface-container: #eeeeee;
+$surface-container-high: #e8e8e8;
+$on-surface: #1a1c1c;
+$on-surface-variant: #454652;
+$outline: #767683;
+$outline-variant: #c6c5d4;
+$error: #ba1a1a;
+$secondary: #1b6d24;
+$secondary-container: #a0f399;
+
+// Typography scale
+@mixin headline-md {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+@mixin body-lg {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+}
+
+@mixin body-md {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+@mixin label-caps {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+// Shadows
+@mixin soft-institutional-shadow {
+  box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+// ─── Ion Content ───────────────────────────────────────────────
+ion-content {
+  --background: #{$background};
+  --color: #{$on-surface};
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+// ─── Wrapper ───────────────────────────────────────────────────
+.login-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: 32px 20px;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+// ─── Top Section: Logo & Identity ──────────────────────────────
+.top-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 24px;
+  width: 100%;
+
+  .logo-img {
+    height: 96px;
+    width: auto;
+    object-fit: contain;
+    margin-bottom: 24px;
+  }
+
+  .headline-md {
+    @include headline-md;
+    color: $primary;
+    text-align: center;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+
+  .subtitle {
+    @include body-md;
+    color: $on-surface-variant;
+    text-align: center;
+    margin-top: 8px;
+  }
+}
+
+// ─── Middle Section: Form ──────────────────────────────────────
+.middle-section {
+  width: 100%;
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+}
+
+// ─── Input Groups ──────────────────────────────────────────────
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  .label-caps {
+    @include label-caps;
+    color: $on-surface-variant;
+  }
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  background: $surface-container-lowest;
+  border-bottom: 1px solid $outline-variant;
+  transition: border-color 200ms ease;
+
+  &:focus-within {
+    border-bottom: 2px solid $primary;
+  }
+
+  .input-icon {
+    color: $outline;
+    font-size: 20px;
+    padding: 0 8px;
+    flex-shrink: 0;
+  }
+
+  ion-input {
+    --padding-start: 0;
+    --padding-end: 8px;
+    --padding-top: 0;
+    --padding-bottom: 0;
+    --color: #{$on-surface};
+    --placeholder-color: #{$outline};
+    --placeholder-opacity: 0.5;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .toggle-password-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0 8px;
+    color: $on-surface-variant;
+    display: flex;
+    align-items: center;
+    transition: color 200ms ease;
+    flex-shrink: 0;
+
+    &:hover {
+      color: $primary;
+    }
+
+    ion-icon {
+      font-size: 20px;
+    }
+  }
+}
+
+// ─── Forgot Password ───────────────────────────────────────────
+.forgot-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 4px;
+
+  .forgot-link {
+    @include label-caps;
+    color: $primary;
+    text-decoration: none;
+    transition: all 200ms ease;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// ─── Validation Errors ─────────────────────────────────────────
+.validation-error {
+  display: block;
+  padding: 4px 0;
+
+  small {
+    font-size: 12px;
+    line-height: 16px;
+  }
+}
+
+// ─── Error Message (API errors) ────────────────────────────────
+.error-message {
+  display: block;
+  text-align: center;
+  padding: 8px 16px;
+
+  p {
+    @include body-md;
+    margin: 0;
+  }
+}
+
+// ─── Submit Button ─────────────────────────────────────────────
+.submit-button {
+  --background: #{$primary-container};
+  --color: #{$on-primary};
+  --border-radius: 8px;
+  --box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.05);
+  height: 48px;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+  margin-top: 8px;
+  transition: all 200ms ease;
+
+  &:hover:not(:disabled) {
+    --background: #{$primary};
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+  }
+}
+
+// ─── Bottom Section ────────────────────────────────────────────
+.bottom-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+  width: 100%;
+
+  .or-text {
+    @include label-caps;
+    color: $outline;
+    letter-spacing: 0.1em;
+  }
+
+  .fingerprint-btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 1px solid $outline-variant;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $primary-container;
+    cursor: pointer;
+    @include soft-institutional-shadow;
+    transition: background-color 200ms ease;
+
+    &:hover {
+      background: $surface-container;
+    }
+
+    ion-icon {
+      font-size: 32px;
+    }
+  }
+
+  .signup-text {
+    @include body-md;
+    color: $on-surface-variant;
+
+    .signup-link {
+      color: $primary;
+      font-weight: 600;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+// ─── Footer ────────────────────────────────────────────────────
+.footer-section {
+  width: 100%;
+  padding: 16px 0;
+  text-align: center;
+  margin-top: auto;
+
+  .footer-text {
+    @include label-caps;
+    font-size: 10px;
+    color: $outline;
+    opacity: 0.6;
+  }
+}

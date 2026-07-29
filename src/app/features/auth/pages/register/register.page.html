@@ -1,0 +1,203 @@
+<ion-content>
+  <div class="register-wrapper">
+    <div class="top-section">
+      <img
+        src="assets/images/logo.png"
+        alt="Sovereign Fiscal Logo"
+        class="logo-img"
+      />
+      <h1 class="headline-md">Sovereign Fiscal</h1>
+    </div>
+
+    <div class="welcome-section">
+      <h2 class="welcome-headline">Bienvenido</h2>
+      <p class="welcome-subtitle">Gestione su capital con autoridad institucional.</p>
+    </div>
+
+    <div class="google-section">
+      <button class="google-btn" (click)="onGoogleSignUp()" [disabled]="googleLoading()">
+        @if (googleLoading()) {
+          <ion-spinner name="dots" class="google-spinner"></ion-spinner>
+        } @else {
+          <svg class="google-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+          </svg>
+        }
+        <span>Sign Up with Google</span>
+      </button>
+    </div>
+
+    <div class="divider-section">
+      <div class="divider-line"></div>
+      <span class="divider-text">O regístrese con email</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="form-card">
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+        <div class="input-group">
+          <label class="label-caps" for="fullName-input">Nombre</label>
+          <div class="input-row">
+            <ion-icon name="person-outline" class="input-icon" aria-hidden="true"></ion-icon>
+            <ion-input
+              id="fullName-input"
+              type="text"
+              formControlName="fullName"
+              autocomplete="name"
+              placeholder="Ej. Juan Pérez"
+              class="border-bottom-input"
+            ></ion-input>
+          </div>
+          @if (
+            registerForm.get('fullName')?.touched &&
+            registerForm.get('fullName')?.invalid
+          ) {
+            <ion-text color="danger" class="validation-error">
+              @if (registerForm.get('fullName')?.hasError('required')) {
+                <small>El nombre es requerido</small>
+              }
+            </ion-text>
+          }
+        </div>
+
+        <div class="input-group">
+          <label class="label-caps" for="username-input">Nombre de Usuario</label>
+          <div class="input-row">
+            <ion-icon name="at-outline" class="input-icon" aria-hidden="true"></ion-icon>
+            <ion-input
+              id="username-input"
+              type="text"
+              formControlName="username"
+              autocomplete="username"
+              placeholder="juanperez_fiscal"
+              class="border-bottom-input"
+            ></ion-input>
+          </div>
+          @if (
+            registerForm.get('username')?.touched &&
+            registerForm.get('username')?.invalid
+          ) {
+            <ion-text color="danger" class="validation-error">
+              @if (registerForm.get('username')?.hasError('required')) {
+                <small>El nombre de usuario es requerido</small>
+              }
+              @if (registerForm.get('username')?.hasError('minlength')) {
+                <small>Mínimo 3 caracteres</small>
+              }
+            </ion-text>
+          }
+        </div>
+
+        <div class="input-group">
+          <label class="label-caps" for="email-input">Correo Electrónico</label>
+          <div class="input-row">
+            <ion-icon name="mail-outline" class="input-icon" aria-hidden="true"></ion-icon>
+            <ion-input
+              id="email-input"
+              type="email"
+              formControlName="email"
+              autocomplete="email"
+              placeholder="correo@ejemplo.com"
+              class="border-bottom-input"
+            ></ion-input>
+          </div>
+          @if (
+            registerForm.get('email')?.touched &&
+            registerForm.get('email')?.invalid
+          ) {
+            <ion-text color="danger" class="validation-error">
+              @if (registerForm.get('email')?.hasError('required')) {
+                <small>El correo es requerido</small>
+              }
+              @if (registerForm.get('email')?.hasError('email')) {
+                <small>Ingrese un correo válido</small>
+              }
+            </ion-text>
+          }
+        </div>
+
+        <div class="input-group">
+          <label class="label-caps" for="password-input">Contraseña</label>
+          <div class="input-row">
+            <ion-icon name="lock-closed-outline" class="input-icon" aria-hidden="true"></ion-icon>
+            <ion-input
+              id="password-input"
+              [type]="passwordVisible ? 'text' : 'password'"
+              formControlName="password"
+              autocomplete="new-password"
+              placeholder="••••••••"
+              class="border-bottom-input"
+            ></ion-input>
+            <button
+              type="button"
+              class="toggle-password-btn"
+              (click)="togglePassword()"
+              aria-label="Toggle password visibility"
+            >
+              <ion-icon
+                [name]="passwordVisible ? 'eye-off-outline' : 'eye-outline'"
+                aria-hidden="true"
+              ></ion-icon>
+            </button>
+          </div>
+          @if (
+            registerForm.get('password')?.touched &&
+            registerForm.get('password')?.invalid
+          ) {
+            <ion-text color="danger" class="validation-error">
+              @if (registerForm.get('password')?.hasError('required')) {
+                <small>La contraseña es requerida</small>
+              }
+              @if (registerForm.get('password')?.hasError('minlength')) {
+                <small>Mínimo 8 caracteres</small>
+              }
+              @if (registerForm.get('password')?.hasError('pattern')) {
+                <small>Debe incluir una mayúscula y un número</small>
+              }
+            </ion-text>
+          }
+          <p class="password-hint">Mínimo 8 caracteres, incluyendo un número y un símbolo.</p>
+        </div>
+
+        @if (errorMessage) {
+          <ion-text color="danger" class="error-message">
+            <p>{{ errorMessage }}</p>
+          </ion-text>
+        }
+
+        <ion-button
+          expand="block"
+          type="submit"
+          [disabled]="registerForm.invalid || isLoading"
+          class="submit-button"
+        >
+          @if (isLoading) {
+            <ion-spinner name="dots"></ion-spinner>
+          } @else {
+            Crear Cuenta
+          }
+        </ion-button>
+      </form>
+    </div>
+
+    <div class="bottom-section">
+      <p class="body-md signin-text">
+        ¿Ya tienes una cuenta?
+        <a routerLink="/auth/login" class="signin-link">Sign In</a>
+      </p>
+      <p class="regulatory-note">
+        Al registrarte, aceptas nuestros Términos de Servicio y Política de Privacidad.
+        Sovereign Fiscal es una plataforma regulada para la gestión patrimonial.
+      </p>
+    </div>
+
+    <footer class="footer-section">
+      <p class="label-caps footer-text">
+        SECURED BY SOVEREIGN TRUST ARCHITECTURE &bull; &copy; 2024
+      </p>
+    </footer>
+  </div>
+</ion-content>

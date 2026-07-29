@@ -1,0 +1,7 @@
+{
+  "name": "finanzas-mobile",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

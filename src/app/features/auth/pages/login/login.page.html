@@ -1,0 +1,120 @@
+<ion-content>
+  <div class="login-wrapper">
+    <div class="top-section">
+      <img
+        src="assets/images/logo.png"
+        alt="Sovereign Fiscal Logo"
+        class="logo-img"
+      />
+      <h1 class="headline-md">Sovereign Fiscal</h1>
+      <p class="body-md subtitle">Institutional-grade capital management</p>
+    </div>
+
+    <div class="middle-section">
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <div class="input-group">
+          <label class="label-caps" for="username-input">Username</label>
+          <div class="input-row">
+            <ion-icon name="mail-outline" class="input-icon" aria-hidden="true"></ion-icon>
+            <ion-input
+              id="username-input"
+              type="text"
+              formControlName="username"
+              autocomplete="username"
+              placeholder="Enter your username"
+              class="border-bottom-input"
+            ></ion-input>
+          </div>
+          @if (
+            loginForm.get('username')?.touched &&
+            loginForm.get('username')?.invalid
+          ) {
+            <ion-text color="danger" class="validation-error">
+              @if (loginForm.get('username')?.hasError('required')) {
+                <small>Username is required</small>
+              }
+            </ion-text>
+          }
+        </div>
+
+        <div class="input-group">
+          <label class="label-caps" for="password-input">Password</label>
+          <div class="input-row">
+            <ion-icon name="lock-closed-outline" class="input-icon" aria-hidden="true"></ion-icon>
+            <ion-input
+              id="password-input"
+              [type]="passwordVisible ? 'text' : 'password'"
+              formControlName="password"
+              autocomplete="current-password"
+              placeholder="Enter your password"
+              class="border-bottom-input"
+            ></ion-input>
+            <button
+              type="button"
+              class="toggle-password-btn"
+              (click)="togglePassword()"
+              aria-label="Toggle password visibility"
+            >
+              <ion-icon
+                [name]="passwordVisible ? 'eye-off-outline' : 'eye-outline'"
+                aria-hidden="true"
+              ></ion-icon>
+            </button>
+          </div>
+          @if (
+            loginForm.get('password')?.touched &&
+            loginForm.get('password')?.invalid
+          ) {
+            <ion-text color="danger" class="validation-error">
+              @if (loginForm.get('password')?.hasError('required')) {
+                <small>Password is required</small>
+              }
+              @if (loginForm.get('password')?.hasError('minlength')) {
+                <small>Password must be at least 6 characters</small>
+              }
+            </ion-text>
+          }
+          <div class="forgot-row">
+            <a href="#" class="forgot-link body-md">Forgot Password?</a>
+          </div>
+        </div>
+
+        @if (errorMessage) {
+          <ion-text color="danger" class="error-message">
+            <p>{{ errorMessage }}</p>
+          </ion-text>
+        }
+
+        <ion-button
+          expand="block"
+          type="submit"
+          [disabled]="loginForm.invalid || isLoading"
+          class="submit-button"
+        >
+          @if (isLoading) {
+            <ion-spinner name="dots"></ion-spinner>
+          } @else {
+            Sign In
+          }
+        </ion-button>
+      </form>
+    </div>
+
+    <div class="bottom-section">
+      <p class="body-md or-text">Or authenticate with</p>
+      <button class="fingerprint-btn" aria-label="Authenticate with fingerprint">
+        <ion-icon name="finger-print-outline" aria-hidden="true"></ion-icon>
+      </button>
+      <p class="body-md signup-text">
+        Don't have an account?
+        <a routerLink="/auth/register" class="signup-link">Sign Up</a>
+      </p>
+    </div>
+
+    <footer class="footer-section">
+      <p class="label-caps footer-text">
+        SECURED BY SOVEREIGN TRUST ARCHITECTURE &bull; &copy; 2024
+      </p>
+    </footer>
+  </div>
+</ion-content>
